@@ -21,7 +21,10 @@ jobs:
       uses: azure/CLI@v1
       with:
         azcliversion: 2.60.0
-
+        inlineScript: |
+          az account show
+          az acr list --resource-group nimbusrg-rg
+          
     - name: Build Docker image
       run: |
         IMAGE=${{ secrets.AZURE_CONTAINER_REGISTRY }}/nimbus-site:${{ github.sha }}
