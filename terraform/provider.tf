@@ -1,17 +1,24 @@
 terraform {
-  required_version = ">= 1.6.0"
-
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.116"
+      version = "~> 4.0"
     }
-    time = {
-      source  = "hashicorp/time"
-      version = "~> 0.11"
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
     }
   }
 }
+
 provider "azurerm" {
   features {}
+
+  use_cli = true
+
+  # This replaces skip_provider_registration
+  resource_provider_registrations = "none"
 }
+
+
+
