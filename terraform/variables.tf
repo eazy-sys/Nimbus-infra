@@ -1,13 +1,13 @@
 variable "project_name" {
   description = "Base name for all resources"
   type        = string
-  default     = "nimbus-rg"
+  default     = "seyi-rg"
 }
 
 variable "location" {
   description = "Azure region to deploy resources (e.g., UK South)"
   type        = string
-  default     = "UK South"
+  default     = "westeurope"
 }
 
 variable "tags" {

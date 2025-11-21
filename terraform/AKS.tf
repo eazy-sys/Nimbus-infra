@@ -7,7 +7,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
   default_node_pool {
     name       = "default"
     node_count = var.aks_node_count
-    vm_size    = var.aks_vm_size
+    vm_size    = "Standard_B2ms"
   }
 
   identity { type = "SystemAssigned" }
